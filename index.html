@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-pagina="" data-raiz="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>IS+GPS</title>
+  <meta name="description" content="Inicio y fin de recorrido del chofer">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IS+GPS">
+  <meta property="og:title" content="IS+GPS">
+  <meta property="og:description" content="Inicio y fin de recorrido del chofer">
+  <meta property="og:url" content="https://ismas2022.github.io/is-gps/">
+  <meta property="og:image" content="https://ismas2022.github.io/is-gps/iconos/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="IS+GPS">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./iconos/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./iconos/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="./iconos/apple-touch-icon.png">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="cover" id="cargando"><img src="./iconos/logo-horizontal-oscuro.png" alt="IS+GPS" class="wide"><div class="spin"></div></div>
+  <div class="cover" id="sin-conexion" hidden>
+    <img src="./iconos/logo-horizontal-oscuro.png" alt="IS+GPS" class="wide">
+    <p>Sin conexión a internet. Revise la señal o los datos móviles del celular.</p>
+    <button id="reintentar">Reintentar</button>
+  </div>
+  <iframe id="app" title="IS+GPS" allow="geolocation; camera; clipboard-write; fullscreen"></iframe>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
