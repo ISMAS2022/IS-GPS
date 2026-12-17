@@ -1,5 +1,5 @@
 // Guarda la pantalla de inicio para que la app abra aunque no haya señal (la web app necesita internet).
-var CACHE = 'is-gps-v4';
+var CACHE = 'is-gps-v5';
 var FILES = ['./', './index.html', './app.css', './app.js', './config.js',
   './admin/', './admin/index.html', './supervisor/', './supervisor/index.html',
   './iconos/icono-192.png', './iconos/icono-512.png', './iconos/logo-horizontal-oscuro.png'];
@@ -16,7 +16,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  e.respondWith(fetch(e.request).then(function (r) {
+  // cache: 'no-cache' para recibir siempre la última versión (GitHub Pages guarda 10 min en caché).
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (r) {
     var copy = r.clone();
     caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
     return r;
