@@ -1,5 +1,5 @@
 // Guarda la pantalla de inicio para que la app abra aunque no haya señal (la web app necesita internet).
-var CACHE = 'is-gps-v3';
+var CACHE = 'is-gps-v4';
 var FILES = ['./', './index.html', './app.css', './app.js', './config.js',
   './admin/', './admin/index.html', './supervisor/', './supervisor/index.html',
   './iconos/icono-192.png', './iconos/icono-512.png', './iconos/logo-horizontal-oscuro.png'];
